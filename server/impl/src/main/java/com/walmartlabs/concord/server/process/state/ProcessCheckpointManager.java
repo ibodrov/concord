@@ -102,7 +102,6 @@ public class ProcessCheckpointManager {
             try (TemporaryPath extractedDir = PathUtils.tempDir("unzipped-checkpoint")) {
                 zipService.unzip(checkpointArchive.path(), extractedDir.path());
 
-                // TODO: only for v1 runtime
                 String eventName = readCheckpointEventName(extractedDir.path());
 
                 stateManager.tx(tx -> {

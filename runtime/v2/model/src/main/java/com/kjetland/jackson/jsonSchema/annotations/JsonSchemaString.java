@@ -20,7 +20,6 @@ package com.kjetland.jackson.jsonSchema.annotations;
  * =====
  */
 
-<<<<<<<< HEAD:runtime/v2/model/src/main/java/com/kjetland/jackson/jsonSchema/annotations/JsonSchemaString.java
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -33,8 +32,4 @@ public @interface JsonSchemaString {
     String path();
 
     String value();
-========
-.scrollable-x {
-    overflow-x: auto;
->>>>>>>> 8358e4741b (console2: replace stale dependencies):console2/src/components/atoms/Scrollable.css
 }
