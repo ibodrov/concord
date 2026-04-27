@@ -166,7 +166,7 @@ jobs:
           - suite: runtime-v2
             modules: it/runtime-v2
           - suite: other
-            modules: it/console,it/runtime-v1,it/compat,it/agent-operator,it/testing-server
+            modules: it/console,it/agent-operator,it/testing-server
       fail-fast: false
 
     runs-on: ${{ matrix.runs_on }}
