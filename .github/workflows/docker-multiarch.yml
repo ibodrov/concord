@@ -192,7 +192,7 @@ jobs:
             -Djava.io.tmpdir="${WORK}" \
             -DskipTests \
             -Pgha \
-            -pl docker-images/base,docker-images/ansible,docker-images/agent,docker-images/server,docker-images/agent-operator \
+            -pl docker-images/base,docker-images/agent,docker-images/server,docker-images/agent-operator \
             "${maven_reactor_args[@]}"
 
       - name: Build Docker images
@@ -229,7 +229,6 @@ jobs:
 
           images=(
             concord-base
-            concord-ansible
             concord-agent
             concord-server
             concord-agent-operator
@@ -249,7 +248,6 @@ jobs:
         run: |
           images=(
             concord-base
-            concord-ansible
             concord-agent
             concord-server
             concord-agent-operator

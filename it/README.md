@@ -23,7 +23,8 @@ containers plus a privileged Docker-in-Docker daemon. Maven runs the tests on
 the host; only Docker task containers started by Concord flows run inside the
 managed daemon. Its Unix socket is shared with the agent, and the daemon and
 agent share the temporary directory at the same absolute path. The harness
-transfers the locally built `concord-ansible` image to the daemon.
+transfers the locally built `concord-agent` image to the daemon for flows that
+start Docker task or process containers.
 
 Notes:
 

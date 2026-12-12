@@ -29,7 +29,7 @@ jobs:
       - name: Package the fork and prepare image contexts
         run: |
           ./mvnw -s .github/settings.xml -B -ntp clean package -Pgha -DskipTests -am \
-            -pl docker-images/base,docker-images/ansible,docker-images/agent,docker-images/server,docker-images/agent-operator
+            -pl docker-images/base,docker-images/agent,docker-images/server,docker-images/agent-operator
 
       - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
         with:
@@ -52,7 +52,7 @@ jobs:
             --set '*.platform=linux/amd64' --set '*.platform=linux/arm64' \
             --var "DOCKER_NAMESPACE=${DOCKER_NAMESPACE:?}" --var "DOCKER_TAG=$tag"
 
-          for image in concord-base concord-ansible concord-agent concord-server concord-agent-operator; do
+          for image in concord-base concord-agent concord-server concord-agent-operator; do
             ref="$DOCKER_NAMESPACE/$image:$tag"
             docker buildx imagetools inspect --raw "$ref" |
               jq -e '[.manifests[].platform | select(.os == "linux") | .architecture] | contains(["amd64", "arm64"])'

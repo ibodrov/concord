@@ -70,10 +70,6 @@ Prerequisites:
 
 - Git 2.18+;
 - Docker (privileged containers are required for `it/server` with `-Pdocker`);
-- Ansible 2.6.0+ must be installed and available in `$PATH`.
-  See [the official documentation](http://docs.ansible.com/ansible/intro_installation.html);
-- `requests` python module is required. It can be installed by using `pip install requests`
-  or the system package manager;
 - Java must be available in `$PATH` as `java`;
 - [Chrome WebDriver](http://chromedriver.chromium.org/) available in `$PATH`.
 

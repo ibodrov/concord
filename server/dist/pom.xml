@@ -22,10 +22,6 @@
         </dependency>
 
         <!-- plugins -->
-        <dependency>
-            <groupId>com.walmartlabs.concord.server.plugins.ansible</groupId>
-            <artifactId>concord-ansible-plugin</artifactId>
-        </dependency>
         <!-- ui -->
         <dependency>
             <groupId>com.walmartlabs.concord</groupId>

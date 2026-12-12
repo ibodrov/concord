@@ -108,7 +108,6 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/build-output"
           docker save \
             walmartlabs/concord-base \
-            walmartlabs/concord-ansible \
             walmartlabs/concord-server \
             walmartlabs/concord-agent \
             walmartlabs/concord-agent-operator \
