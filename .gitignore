@@ -12,7 +12,6 @@
 .pmdruleset.xml
 .project
 .settings
-.vagrant
 .vscode
 buildNumber.properties
 console2/build
