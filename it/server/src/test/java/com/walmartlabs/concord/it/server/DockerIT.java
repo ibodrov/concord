@@ -39,7 +39,7 @@ public class DockerIT extends AbstractServerIT {
 
         Map<String, Object> input = new HashMap<>();
         input.put("archive", payload);
-        input.put("arguments.image", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        input.put("arguments.image", ITConstants.DOCKER_WORKFLOW_IMAGE);
         StartProcessResponse spr = start(input);
 
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
@@ -55,7 +55,7 @@ public class DockerIT extends AbstractServerIT {
 
         Map<String, Object> input = new HashMap<>();
         input.put("archive", payload);
-        input.put("arguments.image", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        input.put("arguments.image", ITConstants.DOCKER_WORKFLOW_IMAGE);
         StartProcessResponse spr = start(input);
 
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
@@ -72,7 +72,7 @@ public class DockerIT extends AbstractServerIT {
 
         Map<String, Object> input = new HashMap<>();
         input.put("archive", payload);
-        input.put("arguments.image", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        input.put("arguments.image", ITConstants.DOCKER_WORKFLOW_IMAGE);
         StartProcessResponse spr = start(input);
 
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
@@ -89,7 +89,7 @@ public class DockerIT extends AbstractServerIT {
 
         Map<String, Object> input = new HashMap<>();
         input.put("archive", payload);
-        input.put("arguments.image", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        input.put("arguments.image", ITConstants.DOCKER_WORKFLOW_IMAGE);
         StartProcessResponse spr = start(input);
 
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
@@ -106,7 +106,7 @@ public class DockerIT extends AbstractServerIT {
 
         Map<String, Object> input = new HashMap<>();
         input.put("archive", payload);
-        input.put("arguments.image", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        input.put("arguments.image", ITConstants.DOCKER_WORKFLOW_IMAGE);
         StartProcessResponse spr = start(input);
 
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
@@ -123,7 +123,7 @@ public class DockerIT extends AbstractServerIT {
 
         Map<String, Object> input = new HashMap<>();
         input.put("archive", payload);
-        input.put("arguments.image", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        input.put("arguments.image", ITConstants.DOCKER_WORKFLOW_IMAGE);
         StartProcessResponse spr = start(input);
 
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());

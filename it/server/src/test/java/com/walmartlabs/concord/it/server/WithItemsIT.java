@@ -34,30 +34,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class WithItemsIT extends AbstractServerIT {
 
     @Test
-    public void testAnsible() throws Exception {
-        URI uri = WithItemsIT.class.getResource("ansibleWithItems").toURI();
-        byte[] payload = archive(uri);
-
-        // ---
-
-        Map<String, Object> input = new HashMap<>();
-        input.put("archive", payload);
-        StartProcessResponse spr = start(input);
-
-        // ---
-
-        ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
-        assertEquals(ProcessEntry.StatusEnum.FINISHED, pir.getStatus());
-
-        // ---
-
-        byte[] ab = getLog(pir.getInstanceId());
-        assertLog(".*Hello!.*", ab);
-        assertLog(".*Hi there!.*", ab);
-        assertLog(".*Howdy!.*", ab);
-    }
-
-    @Test
     public void testForms() throws Exception {
         URI uri = WithItemsIT.class.getResource("formsWithItems").toURI();
         byte[] payload = archive(uri);

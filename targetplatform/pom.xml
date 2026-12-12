@@ -278,11 +278,6 @@
             </dependency>
             <dependency>
                 <groupId>com.walmartlabs.concord.plugins.basic</groupId>
-                <artifactId>ansible-tasks</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.walmartlabs.concord.plugins.basic</groupId>
                 <artifactId>log-tasks</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -337,18 +332,8 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.walmartlabs.concord.plugins.basic</groupId>
-                <artifactId>ansible-template</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>com.walmartlabs.concord.server</groupId>
                 <artifactId>concord-server-impl</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.walmartlabs.concord.server.plugins.ansible</groupId>
-                <artifactId>concord-ansible-plugin</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -362,21 +347,6 @@
                 <version>${project.version}</version>
             </dependency>
             <!-- deprecated -->
-            <dependency>
-                <groupId>com.walmartlabs.concord.server.plugins.ansible</groupId>
-                <artifactId>concord-ansible-plugin-client</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.walmartlabs.concord.server.plugins.ansible</groupId>
-                <artifactId>concord-ansible-plugin-client2</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.walmartlabs.concord.server.plugins.ansible</groupId>
-                <artifactId>concord-ansible-plugin-db</artifactId>
-                <version>${project.version}</version>
-            </dependency>
             <dependency>
                 <groupId>org.eclipse.jetty</groupId>
                 <artifactId>jetty-rewrite</artifactId>

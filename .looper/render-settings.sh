@@ -11,7 +11,6 @@ required_vars=(
     NODE_DOWNLOAD_URL
     NPM_INSTALL_CMD
     AGENT_IMAGE
-    ANSIBLE_IMAGE
     CONSOLE_IMAGE
     DB_IMAGE
     DIND_IMAGE
@@ -104,7 +103,6 @@ cat >"${out}" <<EOF
                 <site.url>$(xml_escape "${MAVEN_SITE_URL}")</site.url>
 
                 <agent.image>$(xml_escape "${AGENT_IMAGE}")</agent.image>
-                <ansible.image>$(xml_escape "${ANSIBLE_IMAGE}")</ansible.image>
                 <console.image>$(xml_escape "${CONSOLE_IMAGE}")</console.image>
                 <db.image>$(xml_escape "${DB_IMAGE}")</db.image>
                 <dind.image>$(xml_escape "${DIND_IMAGE}")</dind.image>

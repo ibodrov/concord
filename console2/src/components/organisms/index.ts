@@ -18,7 +18,6 @@
  * =====
  */
 
-export { default as AnsibleTaskListActivity } from './ansible/AnsibleTaskActivity';
 export { default as APITokenDeleteActivity } from './APITokenDeleteActivity';
 export { default as APITokenList } from './APITokenList';
 export { default as AuditLogActivity } from './AuditLogActivity';
@@ -44,7 +43,6 @@ export { default as OrganizationActivity } from './OrganizationActivity';
 export { default as OrganizationList } from './OrganizationList';
 export { default as OrganizationOwnerChangeActivity } from './OrganizationOwnerChangeActivity';
 export { default as ProcessActivity } from './ProcessActivity';
-export { default as ProcessAnsibleActivity } from './ansible/ProcessAnsibleActivity';
 export { default as ProcessAttachmentsActivity } from './ProcessAttachmentsActivity';
 export { default as ProcessCheckpointActivity } from './ProcessCheckpointActivity';
 export { default as ProcessChildrenActivity } from './ProcessChildrenActivity';

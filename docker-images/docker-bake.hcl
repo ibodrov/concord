@@ -13,7 +13,6 @@ variable "JDK_VERSION" {
 group "default" {
   targets = [
     "concord-base",
-    "concord-ansible",
     "concord-agent",
     "concord-server",
     "concord-agent-operator",
@@ -34,11 +33,11 @@ target "concord-base" {
   }
 }
 
-target "concord-ansible" {
+target "concord-agent" {
   inherits = ["_common"]
-  context = "./ansible"
+  context = "./agent"
   dockerfile = "oss/debian/Dockerfile"
-  tags = ["${DOCKER_NAMESPACE}/concord-ansible:${DOCKER_TAG}"]
+  tags = ["${DOCKER_NAMESPACE}/concord-agent:${DOCKER_TAG}"]
   args = {
     concord_base_image = "concord-base"
     concord_version = DOCKER_TAG
@@ -46,21 +45,6 @@ target "concord-ansible" {
   }
   contexts = {
     "concord-base" = "target:concord-base"
-  }
-}
-
-target "concord-agent" {
-  inherits = ["_common"]
-  context = "./agent"
-  dockerfile = "oss/debian/Dockerfile"
-  tags = ["${DOCKER_NAMESPACE}/concord-agent:${DOCKER_TAG}"]
-  args = {
-    concord_ansible_image = "concord-ansible"
-    concord_version = DOCKER_TAG
-    docker_namespace = DOCKER_NAMESPACE
-  }
-  contexts = {
-    "concord-ansible" = "target:concord-ansible"
   }
 }
 

@@ -149,7 +149,6 @@ class FileFromBlob extends React.Component<Props, State> {
                                     style: 'color: #808080',
                                     divide: true
                                 },
-                                { string: 'ANSIBLE:', style: 'color: #808080' },
                                 { string: 'DOCKER:', style: 'color: #808080' }
                             ]}
                         />

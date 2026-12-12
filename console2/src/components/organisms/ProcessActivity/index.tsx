@@ -28,7 +28,6 @@ import { ConcordId } from '../../../api/common';
 import { get as apiGet, getRoot as apiGetRoot, isFinal, ProcessEntry } from '../../../api/process';
 import { NotFoundPage } from '../../pages';
 import {
-    ProcessAnsibleActivity,
     ProcessAttachmentsActivity,
     ProcessChildrenActivity,
     ProcessEventsActivity,
@@ -54,7 +53,6 @@ import './styles.css';
 
 export type TabLink =
     | 'status'
-    | 'ansible'
     | 'log'
     | 'events'
     | 'history'
@@ -70,7 +68,6 @@ interface ExternalProps {
 
 const TAB_LABELS: Record<NonNullable<TabLink>, string> = {
     status: 'Status',
-    ansible: 'Ansible',
     log: 'Logs',
     events: 'Events',
     history: 'History',
@@ -283,10 +280,6 @@ const ProcessActivityView = (props: ExternalProps) => {
                     <Icon name="content" />
                     <Link to={`${baseUrl}/events`}>Events</Link>
                 </Menu.Item>
-                <Menu.Item active={activeTab === 'ansible'}>
-                    <Icon name="chart area" />
-                    <Link to={`${baseUrl}/ansible`}>Ansible</Link>
-                </Menu.Item>
                 <Menu.Item active={activeTab === 'log'}>
                     <Icon name="book" />
                     <Link to={`${baseUrl}/log`}>Logs</Link>
@@ -333,17 +326,6 @@ const ProcessActivityView = (props: ExternalProps) => {
                                 loadingHandler={loadingHandler}
                                 forceRefresh={refresh}
                                 definitionLinkBase={buildDefinitionLinkBase(process)}
-                                dataFetchInterval={dataFetchInterval}
-                            />
-                        }
-                    />
-                    <Route
-                        path="ansible"
-                        element={
-                            <ProcessAnsibleActivity
-                                instanceId={instanceId}
-                                loadingHandler={loadingHandler}
-                                forceRefresh={refresh}
                                 dataFetchInterval={dataFetchInterval}
                             />
                         }
