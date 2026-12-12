@@ -1,0 +1,60 @@
+name: Publish fork snapshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-fork-snapshot
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'ibodrov/concord' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Package the fork and prepare image contexts
+        run: |
+          ./mvnw -s .github/settings.xml -B -ntp clean package -Pgha -DskipTests -am \
+            -pl docker-images/base,docker-images/ansible,docker-images/agent,docker-images/server,docker-images/agent-operator
+
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        with:
+          platforms: arm64
+
+      - uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4.0.0
+
+      - uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
+        with:
+          username: ${{ secrets.OSS_DOCKERHUB_USERNAME }}
+          password: ${{ secrets.OSS_DOCKERHUB_PASSWORD }}
+
+      - name: Publish and verify multi-architecture snapshots
+        working-directory: docker-images
+        env:
+          DOCKER_NAMESPACE: ${{ secrets.OSS_DOCKERHUB_USERNAME }}
+        run: |
+          tag="snapshot-${GITHUB_SHA:0:12}"
+          docker buildx bake --push \
+            --set '*.platform=linux/amd64' --set '*.platform=linux/arm64' \
+            --var "DOCKER_NAMESPACE=${DOCKER_NAMESPACE:?}" --var "DOCKER_TAG=$tag"
+
+          for image in concord-base concord-ansible concord-agent concord-server concord-agent-operator; do
+            ref="$DOCKER_NAMESPACE/$image:$tag"
+            docker buildx imagetools inspect --raw "$ref" |
+              jq -e '[.manifests[].platform | select(.os == "linux") | .architecture] | contains(["amd64", "arm64"])'
+            echo "- \`$image:$tag\` (linux/amd64, linux/arm64)" >> "$GITHUB_STEP_SUMMARY"
+          done
