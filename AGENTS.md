@@ -16,7 +16,6 @@ Fork workflow:
 
 - Keep fork commits on top of the latest upstream `master` tip.
 - Integrate upstream PRs with squash-and-merge style commits: use a short commit subject and no commit body.
-- Do not edit `CHANGELOG.md` in those PR integration commits.
-- Maintain a separate PR named `Fork Changelog` when fork changelog entries are needed.
-- In that PR, add entries under the top-level `## Fork Changes` section immediately below `# Change Log`.
-- Format fork changelog entries like upstream entries, including PR links.
+- Maintain the fork changelog under `## Fork Changelog` in the description of [PR #2](https://github.com/ibodrov/concord/pull/2).
+- Match the existing entry style and link to the relevant PR or commit.
+- Leave `CHANGELOG.md` unchanged for fork changes. Do not open a separate changelog PR.
