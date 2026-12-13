@@ -88,7 +88,7 @@ public class SmtpIT extends AbstractServerIT {
         assertEquals(1, messages.length);
 
         MimeMessage msg = messages[0];
-        assertEquals("hi!\r\n", msg.getContent());
+        assertEquals("hi!", msg.getContent());
         assertEquals("me@localhost", msg.getFrom()[0].toString());
     }
 }
