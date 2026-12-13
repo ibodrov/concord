@@ -40,39 +40,39 @@
         <angus.mail.version>2.0.5</angus.mail.version>
         <aopalliance.version>1.0</aopalliance.version>
         <asm.version>9.11.1</asm.version>
-        <bouncycastle.version>1.86</bouncycastle.version>
+        <bouncycastle.version>1.87</bouncycastle.version>
         <bpm.version>1.0.3</bpm.version>
         <bytebuddy.version>1.18.17</bytebuddy.version>
-        <classmate.version>1.7.1</classmate.version>
+        <classmate.version>1.8.0</classmate.version>
         <commons.beanutils.version>1.11.0</commons.beanutils.version>
-        <commons.codec.version>1.22.1</commons.codec.version>
+        <commons.codec.version>1.23.0</commons.codec.version>
         <commons.compress.version>1.28.0</commons.compress.version>
         <!-- 1.6.0+ depends on com.sun.mail:jakarta.mail; 1.5 still pulled the abandoned com.sun.mail:javax.mail -->
         <commons.email.version>1.6.0</commons.email.version>
         <commons.io.version>2.22.0</commons.io.version>
-        <commons.lang.version>3.20.0</commons.lang.version>
+        <commons.lang.version>3.22.0</commons.lang.version>
         <commons.text.version>1.15.0</commons.text.version>
-        <commons.validator.version>1.10.0</commons.validator.version>
-        <config.version>1.4.9</config.version>
-        <cronutils.version>9.2.0</cronutils.version>
-        <errorproneannotations.version>2.50.0</errorproneannotations.version>
+        <commons.validator.version>1.11.0</commons.validator.version>
+        <config.version>1.4.10</config.version>
+        <cronutils.version>9.2.1</cronutils.version>
+        <errorproneannotations.version>2.53.0</errorproneannotations.version>
         <expressly.version>6.0.0</expressly.version>
         <glassfish.el.version>3.0.1-b12</glassfish.el.version>
-        <graalvm.version>25.0.3</graalvm.version>
-        <greenmail.version>1.6.5</greenmail.version>
-        <groovy.version>5.0.4</groovy.version>
-        <gson.version>2.14.0</gson.version>
-        <guava.version>33.7.2-jre</guava.version>
+        <graalvm.version>25.0.5.1</graalvm.version>
+        <greenmail.version>1.6.15</greenmail.version>
+        <groovy.version>5.1.4</groovy.version>
+        <gson.version>2.15.0</gson.version>
+        <guava.version>33.8.0-jre</guava.version>
         <guice.version>6.0.0</guice.version>
-        <hibernate.validator.version>9.0.1.Final</hibernate.validator.version>
+        <hibernate.validator.version>9.2.0.Final</hibernate.validator.version>
         <hikaricp.version>7.1.0</hikaricp.version>
         <httpclient.version>4.5.14</httpclient.version>
         <httpcore.version>4.4.16</httpcore.version>
         <httpmime.version>4.5.14</httpmime.version>
         <immutables.version>2.12.3</immutables.version>
-        <jackson.annotations.version>2.22</jackson.annotations.version>
-        <jackson.databind.version>2.22.3</jackson.databind.version>
-        <jackson.version>2.22.3</jackson.version>
+        <jackson.annotations.version>2.23</jackson.annotations.version>
+        <jackson.databind.version>2.23.0</jackson.databind.version>
+        <jackson.version>2.23.0</jackson.version>
         <jakarta.annotation.api.version>2.1.1</jakarta.annotation.api.version>
         <!-- javax.mail.* implementation for the smtp task and ITs: replaces com.sun.mail:javax.mail, which is
              abandoned at 1.6.2 and ships the same packages. The server uses angus-mail (jakarta.mail.*) -->
@@ -83,56 +83,56 @@
         <javax.activation.version>1.2.0</javax.activation.version>
         <javax.annotations.api.version>1.3.2</javax.annotations.api.version>
         <javax.inject.version>1</javax.inject.version>
-        <javers.version>7.11.8</javers.version>
+        <javers.version>7.13.2</javers.version>
         <javassist.version>3.33.0-GA</javassist.version>
         <jboss.logging>3.6.3.Final</jboss.logging>
-        <jcl-over-slf4j.version>1.7.36</jcl-over-slf4j.version>
-        <jetbrain.annotations.version>23.0.0</jetbrain.annotations.version>
-        <jetty.version>12.0.36</jetty.version>
-        <jgit.version>7.8.0.202609011348-r</jgit.version>
+        <jcl-over-slf4j.version>2.0.20</jcl-over-slf4j.version>
+        <jetbrain.annotations.version>26.1.0</jetbrain.annotations.version>
+        <jetty.version>12.0.42</jetty.version>
+        <jgit.version>7.8.1.202611041320-r</jgit.version>
         <jna.version>5.19.1</jna.version>
         <jooq.version>3.21.10</jooq.version>
-        <jsch.version>2.27.3</jsch.version>
+        <jsch.version>2.28.9</jsch.version>
         <!-- 2.0.x is the newest line still built against Jackson 2; 3.x moved to the
              tools.jackson.* namespace (Jackson 3), which Concord does not use -->
-        <json.schema.validator.version>2.0.7</json.schema.validator.version>
-        <json.smart.version>2.5.2</json.smart.version>
+        <json.schema.validator.version>2.0.8</json.schema.validator.version>
+        <json.smart.version>2.6.1</json.smart.version>
         <jsr305.version>3.0.2</jsr305.version>
         <junit.version>5.14.5</junit.version>
-        <!-- 7.4.1+ is required for compatibility with Jackson 2.22 (GenericKubernetesResource serialization) -->
-        <kubernetes.client.version>7.4.1</kubernetes.client.version>
-        <liquibase.version>4.29.2</liquibase.version>
-        <logback.version>1.6.3</logback.version>
+        <!-- 7.4.1+ is required for compatibility with Jackson 2.22+ (GenericKubernetesResource serialization) -->
+        <kubernetes.client.version>7.9.0</kubernetes.client.version>
+        <liquibase.version>4.33.0</liquibase.version>
+        <logback.version>1.6.8</logback.version>
         <maven.artifact.version>3.9.16</maven.artifact.version>
         <maven.resolver.provider.version>3.9.16</maven.resolver.provider.version>
         <maven.model.builder.version>3.9.16</maven.model.builder.version>
         <maven.resolver.version>1.9.27</maven.resolver.version>
         <maven.resolver.version.concord>0.0.4</maven.resolver.version.concord>
         <metrics.version>4.2.40</metrics.version>
-        <mime4j.version>0.8.15</mime4j.version>
-        <mockito.version>4.9.0</mockito.version>
-        <mustache.version>0.9.10</mustache.version>
-        <nimbus.jwt.version>10.5</nimbus.jwt.version>
+        <mime4j.version>0.8.16</mime4j.version>
+        <mockito.version>4.11.0</mockito.version>
+        <mustache.version>0.9.14</mustache.version>
+        <nimbus.jwt.version>10.11.1</nimbus.jwt.version>
         <parc.version>0.1.2</parc.version>
         <picocli.version>4.7.7</picocli.version>
-        <postgres.version>42.7.12</postgres.version>
+        <postgres.version>42.7.15</postgres.version>
         <prometheus.simpleclient.version>0.16.0</prometheus.simpleclient.version>
         <reactive.streams.version>1.0.4</reactive.streams.version>
         <reflections.version>0.10.2</reflections.version>
-        <resteasy.version>7.0.5.Final</resteasy.version>
-        <selenium.version>4.27.0</selenium.version>
+        <resteasy.version>7.0.7.Final</resteasy.version>
+        <selenium.version>4.55.0</selenium.version>
         <servlet.version>6.0.0</servlet.version>
         <shiro.version>2.2.1</shiro.version>
         <sisu.version>1.1.2</sisu.version>
-        <slf4j.version>2.0.18</slf4j.version>
+        <slf4j.version>2.0.20</slf4j.version>
         <snakeyaml.version>2.7</snakeyaml.version>
-        <sshd.version>2.18.0</sshd.version>
+        <sshd.version>2.20.1</sshd.version>
         <sysoutslf4j.version>1.0.2</sysoutslf4j.version>
-        <testcontainers.concord.version>2.0.4</testcontainers.concord.version>
-        <testcontainers.version>2.0.3</testcontainers.version>
-        <uuid.generator.version>5.1.0</uuid.generator.version>
+        <testcontainers.concord.version>2.0.6</testcontainers.concord.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
+        <uuid.generator.version>5.2.0</uuid.generator.version>
         <victools.jsonschema.version>4.38.0</victools.jsonschema.version>
-        <wiremock.version>3.10.0</wiremock.version>
+        <wiremock.version>3.13.2</wiremock.version>
     </properties>
 
     <dependencyManagement>
@@ -1204,7 +1204,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.1.0</version>
+                <version>3.2.8</version>
                 <executions>
                     <execution>
                         <id>sign-artifacts</id>
@@ -1221,7 +1221,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>3.7.0</version>
                 <configuration>
                     <skip>true</skip>
                 </configuration>

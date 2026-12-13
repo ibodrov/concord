@@ -78,7 +78,7 @@ public class SmtpIT extends AbstractTest {
         assertEquals(1, messages.length);
 
         MimeMessage msg = messages[0];
-        assertEquals("Hey! How are you?\r\n", msg.getContent());
+        assertEquals("Hey! How are you?", msg.getContent());
         assertEquals("me@localhost", msg.getFrom()[0].toString());
     }
 }
