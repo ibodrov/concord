@@ -27,7 +27,7 @@ interface Props {
     descSort: () => void;
 }
 
-export const ColumnSort: React.SFC<Props> = ({ ascSort, descSort }) => (
+export const ColumnSort: React.FC<Props> = ({ ascSort, descSort }) => (
     <Button.Group style={{ float:'right' }}>
         <Button
             basic={true}

@@ -28,7 +28,7 @@ interface Props {
 
 // TODO: Handle non existant values
 // * Returns a smaller string than what was originally supplied
-export const Truncate: React.SFC<Props> = ({
+export const Truncate: React.FC<Props> = ({
     text,
     allowedCharCount = 15,
     startSubstringCount = 6,
