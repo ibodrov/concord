@@ -17,7 +17,7 @@
  * limitations under the License.
  * =====
  */
-import React, { SFC } from 'react';
+import React, { FC } from 'react';
 import { Popup, Button } from 'semantic-ui-react';
 
 interface CancelButtonProps {
@@ -25,7 +25,7 @@ interface CancelButtonProps {
     clearFiltersFn: () => void;
 }
 
-export const CancelButton: SFC<CancelButtonProps> = ({ loading, clearFiltersFn }) => {
+export const CancelButton: FC<CancelButtonProps> = ({ loading, clearFiltersFn }) => {
     return (
         <Popup
             trigger={

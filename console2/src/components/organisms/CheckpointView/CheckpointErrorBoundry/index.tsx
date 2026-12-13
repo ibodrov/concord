@@ -19,8 +19,8 @@
  */
 import * as React from 'react';
 
-class CheckpointErrorBoundary extends React.Component<{}, { hasError: boolean }> {
-    constructor(props: {}) {
+class CheckpointErrorBoundary extends React.Component<React.PropsWithChildren<{}>, { hasError: boolean }> {
+    constructor(props: React.PropsWithChildren<{}>) {
         super(props);
         this.state = { hasError: false };
     }

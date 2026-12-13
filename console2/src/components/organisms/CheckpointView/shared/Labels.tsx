@@ -47,7 +47,7 @@ export const LoadError = ({ className, ...props }: React.HTMLAttributes<HTMLDivE
     <div {...props} className={classNames('checkpoint-load-error', className)} />
 );
 
-export const Status: React.SFC<{ as?: 'span' | 'div' | 'td' }> = ({ as = 'span', children }) => {
+export const Status: React.FC<React.PropsWithChildren<{ as?: 'span' | 'div' | 'td' }>> = ({ as = 'span', children }) => {
     switch (children) {
         case 'FAILED':
             return React.createElement(

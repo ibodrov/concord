@@ -75,8 +75,8 @@
         <junit.version>5.14.5</junit.version>
         <liquibase.version>4.33.0</liquibase.version>
         <maven.shade.plugin.version>3.6.2</maven.shade.plugin.version>
-        <node.version>24.14.0</node.version>
-        <frontend.plugin.version>1.15.1</frontend.plugin.version>
+        <node.version>24.24.0</node.version>
+        <frontend.plugin.version>1.15.4</frontend.plugin.version>
 
         <!-- used for ITs and db module(s) schema generation -->
         <db.image>library/postgres:14.21-alpine</db.image>

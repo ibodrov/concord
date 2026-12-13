@@ -25,9 +25,10 @@ import { Checkbox, CheckboxProps, Form, FormCheckboxProps, Label } from 'semanti
 
 interface Props {
     name: string;
+    label?: React.ReactNode;
 }
 
-export default class extends React.PureComponent<FormCheckboxProps & Props> {
+export default class extends React.PureComponent<Omit<FormCheckboxProps, 'label'> & Props> {
     render() {
         const { name: fieldName, label, required, inline, ...rest } = this.props;
 
