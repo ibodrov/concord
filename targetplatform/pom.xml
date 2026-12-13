@@ -102,9 +102,9 @@
         <kubernetes.client.version>7.4.1</kubernetes.client.version>
         <liquibase.version>4.29.2</liquibase.version>
         <logback.version>1.6.3</logback.version>
-        <maven.artifact.version>3.9.15</maven.artifact.version>
-        <maven.resolver.provider.version>3.9.15</maven.resolver.provider.version>
-        <maven.model.builder.version>3.9.15</maven.model.builder.version>
+        <maven.artifact.version>3.9.16</maven.artifact.version>
+        <maven.resolver.provider.version>3.9.16</maven.resolver.provider.version>
+        <maven.model.builder.version>3.9.16</maven.model.builder.version>
         <maven.resolver.version>1.9.27</maven.resolver.version>
         <maven.resolver.version.concord>0.0.4</maven.resolver.version.concord>
         <metrics.version>4.2.40</metrics.version>
