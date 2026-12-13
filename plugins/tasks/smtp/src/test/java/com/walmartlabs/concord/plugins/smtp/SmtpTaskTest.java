@@ -53,7 +53,7 @@ public class SmtpTaskTest {
 
         MimeMessage[] messages = mail.getReceivedMessages();
         assertEquals(2, messages.length);
-        assertEquals("Hello!\r\n", messages[0].getContent());
+        assertEquals("Hello!", messages[0].getContent());
 
         mail.reset();
     }
@@ -83,7 +83,7 @@ public class SmtpTaskTest {
         t.execute(ctx);
 
         MimeMessage[] messages = mail.getReceivedMessages();
-        assertEquals("Hello, Concord!\r\n", messages[0].getContent());
+        assertEquals("Hello, Concord!", messages[0].getContent());
 
         mail.reset();
     }
@@ -97,7 +97,7 @@ public class SmtpTaskTest {
 
         MimeMessage[] messages = mail.getReceivedMessages();
         assertEquals(1, messages.length);
-        assertEquals("Hello!\r\n", messages[0].getContent());
+        assertEquals("Hello!", messages[0].getContent());
         assertEquals(1, messages[0].getAllRecipients().length);
 
         mail.reset();
@@ -123,7 +123,7 @@ public class SmtpTaskTest {
 
         MimeMessage[] messages = mail.getReceivedMessages();
         assertEquals(1, messages.length);
-        assertEquals("Hello!\r\n", messages[0].getContent());
+        assertEquals("Hello!", messages[0].getContent());
         assertEquals(1, messages[0].getAllRecipients().length);
 
         mail.reset();
@@ -148,7 +148,7 @@ public class SmtpTaskTest {
 
         MimeMessage[] messages = mail.getReceivedMessages();
         assertEquals(2, messages.length);
-        assertEquals("Hello!\r\n", messages[0].getContent());
+        assertEquals("Hello!", messages[0].getContent());
 
         mail.reset();
     }
@@ -172,7 +172,7 @@ public class SmtpTaskTest {
 
         MimeMessage[] messages = mail.getReceivedMessages();
         assertEquals(2, messages.length);
-        assertEquals("Hello!\r\n", messages[0].getContent());
+        assertEquals("Hello!", messages[0].getContent());
 
         mail.reset();
     }
@@ -195,7 +195,7 @@ public class SmtpTaskTest {
 
         MimeMessage[] messages = mail.getReceivedMessages();
         assertEquals(1, messages.length);
-        assertEquals("Hello!\r\n", messages[0].getContent());
+        assertEquals("Hello!", messages[0].getContent());
 
         mail.reset();
     }

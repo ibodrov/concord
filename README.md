@@ -32,7 +32,7 @@ Dependencies:
 - (Optional) [NodeJS and NPM](https://nodejs.org/en/download/) (Node 24 LTS)
 
 ```shell
-git clone https://github.com/walmartlabs/concord.git
+git clone https://github.com/ibodrov/concord.git
 cd concord
 ./mvnw clean install -DskipTests
 ```
@@ -70,10 +70,6 @@ Prerequisites:
 
 - Git 2.18+;
 - Docker (privileged containers are required for `it/server` with `-Pdocker`);
-- Ansible 2.6.0+ must be installed and available in `$PATH`.
-  See [the official documentation](http://docs.ansible.com/ansible/intro_installation.html);
-- `requests` python module is required. It can be installed by using `pip install requests`
-  or the system package manager;
 - Java must be available in `$PATH` as `java`;
 - [Chrome WebDriver](http://chromedriver.chromium.org/) available in `$PATH`.
 
@@ -122,33 +118,20 @@ See the [examples](examples) directory.
 
 ## How To Release New Versions
 
-- perform a regular Maven release:
+- configure a Sonatype Central Portal user token under server id `central` in `~/.m2/settings.xml` and a GPG signing key;
+- perform a Maven release (uploads a signed bundle with sources and javadocs via `central-publishing-maven-plugin` using the `concord-release` profile):
   ```
   $ ./mvnw release:prepare release:perform
   ```
-- update and commit the CHANGELOG.md file
-  ```
-  $ git add CHANGELOG.md
-  $ git commit -m 'update changelog'
-  ```
-- push the new tag and the master branch:
+- verify and publish the deployment in the [Sonatype Central Portal](https://central.sonatype.com/publishing/deployments);
+- push the new tag and branch:
   ```
   $ git push origin RELEASE_TAG
-  $ git push origin master
+  $ git push origin main
   ```
-- build and push the Docker images:
+- publish multi-architecture fork snapshot Docker images manually from `main`:
   ```
-  $ git checkout RELEASE_TAG
-  $ gh workflow run docker-multiarch.yml --ref master -f ref=RELEASE_TAG -f docker_tag=RELEASE_TAG -f docker_namespace=walmartlabs
-  ```
-- sync to [Sonatype](https://oss.sonatype.org/);
-- check the Central repository if the sync is complete:
-  ```
-  https://repo.maven.apache.org/maven2/com/walmartlabs/concord/parent/RELEASE_TAG
-  ```
-- once the sync is complete, push the `latest` Docker images:
-  ```
-  $ gh workflow run docker-multiarch.yml --ref master -f ref=RELEASE_TAG -f docker_tag=latest -f docker_namespace=walmartlabs
+  $ gh workflow run docker-fork.yml --ref main
   ```
 
 ## Development Notes

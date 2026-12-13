@@ -45,7 +45,7 @@ public class DependenciesIT extends AbstractServerIT {
     public void testUploadAndRun() throws Exception {
         String dep = "file:///" + ITConstants.DEPENDENCIES_DIR + "/example.jar";
 
-        String request = "{ \"entryPoint\": \"main\", \"dependencies\": [ \"" + dep + "\" ] }";
+        String request = "{ \"runtime\": \"concord-v2\", \"entryPoint\": \"main\", \"dependencies\": [ \"" + dep + "\" ] }";
         Path tmpDir = createTempDir();
         Path requestFile = tmpDir.resolve(Constants.Files.CONFIGURATION_FILE_NAME);
         Files.write(requestFile, Collections.singletonList(request));
@@ -95,14 +95,14 @@ public class DependenciesIT extends AbstractServerIT {
         StartProcessResponse spr = start(payload);
         ProcessEntry pir = waitForCompletion(getApiClient(), spr.getInstanceId());
         byte[] ab = getLog(pir.getInstanceId());
-        assertLog(".*mvn://com.walmartlabs.concord.plugins.basic:ansible-tasks:2.15.0.*", ab);
+        assertLog(".*mvn://com.walmartlabs.concord.plugins.basic:http-tasks:2.15.0.*", ab);
 
         // then add "foo" profile
 
         spr = start(Map.of("archive", payload, "activeProfiles", "foo"));
         pir = waitForCompletion(getApiClient(), spr.getInstanceId());
         ab = getLog(pir.getInstanceId());
-        assertLog(".*mvn://com.walmartlabs.concord.plugins.basic:ansible-tasks:2.16.0.*", ab);
+        assertLog(".*mvn://com.walmartlabs.concord.plugins.basic:http-tasks:2.16.0.*", ab);
         assertNoLog(".*confluence-task.*", ab);
 
         // then both "foo" and "bar" profiles
@@ -110,7 +110,7 @@ public class DependenciesIT extends AbstractServerIT {
         spr = start(Map.of("archive", payload, "activeProfiles", "foo,bar"));
         pir = waitForCompletion(getApiClient(), spr.getInstanceId());
         ab = getLog(pir.getInstanceId());
-        assertLog(".*mvn://com.walmartlabs.concord.plugins.basic:ansible-tasks:2.16.0.*", ab);
+        assertLog(".*mvn://com.walmartlabs.concord.plugins.basic:http-tasks:2.16.0.*", ab);
         assertLog(".*mvn://com.walmartlabs.concord.plugins:confluence-task:2.5.0.*", ab);
     }
 }

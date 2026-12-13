@@ -30,7 +30,7 @@ interface Props {
     process: ProcessEntry;
 }
 
-export const ProcessCheckpoint: React.SFC<Props> = ({ process }) => {
+export const ProcessCheckpoint: React.FC<Props> = ({ process }) => {
     if (process.checkpoints) {
         return (
             <ContentBlock style={{ margin: '16px 0' }}>

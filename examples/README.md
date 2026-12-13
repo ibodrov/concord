@@ -5,19 +5,10 @@
 Generally, examples can be executed using
 [Concord Command-Line Interface](./../cli). Examples that use Concord Forms
 require a running concord-server. Some examples may require external
-dependencies such as Ansible, Jira and others to be installed:
-
-```
-$ cd ansible
-$ concord run
-Starting...
-16:20:00.000 [main] Using a playbook: playbook/hello.yml
-16:20:00.020 [main] ANSIBLE: Can't find ansible-playbook binary in $PATH. Install a local copy or use 'dockerImage' or 'virtualenv' options.
-```
+dependencies such as Jira and others to be available.
 
 ## Basic
 
-* [ansible](ansible) - running an Ansible playbook from a workflow process;
 * [datetime](datetime) - how to work with dates and date/time formats;
 * [forms](forms) - using basic forms;
 * [git](git) - how to clone a Git repository;
@@ -42,22 +33,8 @@ Starting...
 
 ## Intermediate
 
-* [ansible_docker](ansible_docker) - using a custom Ansible Docker image to run a playbook;
-* [ansible_dynamic_inventory](ansible_dynamic_inventory) - using dynamic inventory scripts in Ansible;
-* [ansible_form](ansible_form) - using forms and Ansible in a single flow;
-* [ansible_form_as_inventory](ansible_form_as_inventory) - using forms to specify an Ansible inventory;
-* [ansible_kerberos](ansible_kerberos) - how to use Kerberos with Ansible;
-* [ansible_limit](ansible_limit) - how to use Ansible's limit/retry files;
-* [ansible_project](ansible_project) - an example of creating and running an Ansible project;
-* [ansible_remote](ansible_remote) - running an Ansible playbook on a remote host;
-* [ansible_retry](ansible_retry) - how to automatically retry Ansible deployment for failed hosts;
-* [ansible_stats](ansible_stats) - shows how to get Ansible deployment stats back from a playbook run;
-* [ansible_template](ansible_template) - running an Ansible playbook using the Ansible template;
-* [ansible_vault](ansible_vault) - using Ansible Vault to store encrypted data;
-* [ansible_windows](ansible_windows) - how to use Ansible with Windows hosts;
 * [custom_form](custom_form) - using forms with custom HTML/CSS and a templating library;
 * [custom_form_basic](custom_form_basic) - a basic example of a custom form;
-* [docker](docker) - running a docker image with custom environment and arguments;
 * [docker_simple](docker_simple) - running a simple command inside of a docker container;
 * [error_handling](error_handling) - how to handle failures;
 * [external_script](external_script) - calling an external JavaScript file;
@@ -68,7 +45,6 @@ Starting...
 * [groovy_rest](groovy_rest) - calling a REST endpoint from a flow using Groovy;
 * [imports](imports) - how to use external Git, HTTP, and Maven resources as project files;
 * [juel_java_streams](juel_java_streams) - using expressions, Groovy and Java Streams;
-* [noderoster](noderoster) - how to use the Node Roster task;
 * [process_card_htmx](process_card_htmx) - how to use "process cards" and [HTMX](https://htmx.org/) to implement custom forms to start processes;
 * [process_card_jquery](process_card_jquery) - how to use "process cards" and [jQuery](https://jquery.com/) to implement custom forms to start processes;
 * [profiles](profiles) - how to use profiles;
@@ -80,8 +56,6 @@ Starting...
 
 ## Advanced
 
-* [ansible_out_vars](ansible_out_vars) - saving Ansible variables as Concord flow variables;
-* [ansible_roles](ansible_roles) - how to use external Ansible roles;
 * [approval](approval) - using forms and `runAs` to implement an approval process;
 * [context_injection](context_injection) - how to use automatic variable injection with custom tasks written in Groovy;
 * [custom_task](custom_task) - how to create a custom Concord task (plugin);
@@ -90,12 +64,9 @@ Starting...
 * [form_l10n](form_l10n) - how to use custom validation error messages in forms;
 * [forms_multi_group](forms_multi_group) - how to restrict a form to a set of LDAP groups;
 * [forms_wizard](forms_wizard) - multi-step forms;
-* [inventory](inventory) - using Concord Inventory to retrieve Ansible's inventory data;
-* [inventory_lookup](inventory_lookup) - using the inventory lookup plugin for Ansible;
 * [process_meta](process_meta) - exporting process variables as process metadata;
 * [secret_files](secret_files) - how to store and export secrets as files;
 * [secrets](secrets) - working with Concord's Secrets storage;
-* [secret_lookup](secret_lookup) - using the secret lookup plugin for Ansible;
 
 ## Runtime V2
 

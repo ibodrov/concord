@@ -23,7 +23,7 @@ import { FieldProps } from 'formik/dist/Field';
 import * as React from 'react';
 import { Form, FormInputProps, Input, Label } from 'semantic-ui-react';
 
-export default class extends React.Component<FormInputProps> {
+export default class extends React.Component<Omit<FormInputProps, 'label'> & { label?: React.ReactNode }> {
     render() {
         const { name: fieldName, label, required, ...rest } = this.props;
 

@@ -33,7 +33,7 @@ import { restoreProcess as apiRestoreProcess } from '../../../../api/process/che
 import { RequestError } from '../../../../api/common';
 import { RequestErrorMessage } from '../../../molecules';
 
-const CheckpointPopup: React.SFC<{
+const CheckpointPopup: React.FC<{
     checkpoint: CustomCheckpoint;
     process: ProcessEntry;
     render: React.ReactNode;

@@ -17,7 +17,6 @@
 
     <properties>
         <agent.image>walmartlabs/concord-agent</agent.image>
-        <ansible.image>walmartlabs/concord-ansible</ansible.image>
         <base.dir>${basedir}</base.dir>
         <deps.dir.src.mount>${project.basedir}/target/deps</deps.dir.src.mount>
         <deps.dir>${project.basedir}/target/deps</deps.dir>
@@ -46,16 +45,6 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>com.walmartlabs.concord.server.plugins.ansible</groupId>
-            <artifactId>concord-ansible-plugin-client2</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.walmartlabs.concord.server.plugins.noderoster</groupId>
-            <artifactId>concord-noderoster-plugin-client2</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>com.walmartlabs.concord.it</groupId>
             <artifactId>concord-common-it</artifactId>
             <scope>test</scope>
@@ -79,11 +68,6 @@
         <dependency>
             <groupId>com.walmartlabs.concord</groupId>
             <artifactId>concord-common</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.walmartlabs.concord.plugins.basic</groupId>
-            <artifactId>ansible-template</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -212,7 +196,7 @@
         <dependency>
             <groupId>org.python</groupId>
             <artifactId>jython-standalone</artifactId>
-            <version>2.7.4</version>
+            <version>2.7.5</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -238,7 +222,7 @@
                         <IT_CUSTOM_AGENTS>true</IT_CUSTOM_AGENTS>
                         <IT_DEFAULT_API_KEY>cTFxMXExcTE=</IT_DEFAULT_API_KEY>
                         <IT_DEPS_DIR>${deps.dir}</IT_DEPS_DIR>
-                        <IT_DOCKER_ANSIBLE_IMAGE>${ansible.image}</IT_DOCKER_ANSIBLE_IMAGE>
+                        <IT_DOCKER_WORKFLOW_IMAGE>${agent.image}</IT_DOCKER_WORKFLOW_IMAGE>
                         <IT_DOCKER_HOST_ADDR>${docker.host.addr}</IT_DOCKER_HOST_ADDR>
                         <IT_LDAP_URL>ldap://localhost:${it.ldap.port}</IT_LDAP_URL>
                         <IT_PROJECT_VERSION>${project.version}</IT_PROJECT_VERSION>
@@ -264,13 +248,6 @@
                         <configuration>
                             <overWriteIfNewer>true</overWriteIfNewer>
                             <artifactItems>
-                                <artifactItem>
-                                    <groupId>com.walmartlabs.concord.plugins.basic</groupId>
-                                    <artifactId>ansible-template</artifactId>
-                                    <version>${project.version}</version>
-                                    <destFileName>ansible-template.jar</destFileName>
-                                </artifactItem>
-
                                 <!-- used by DependenciesIT as example dependencies -->
                                 <artifactItem>
                                     <groupId>com.walmartlabs.concord.plugins.basic</groupId>
@@ -280,12 +257,12 @@
                                 </artifactItem>
                                 <dependency>
                                     <groupId>com.walmartlabs.concord.plugins.basic</groupId>
-                                    <artifactId>ansible-tasks</artifactId>
+                                    <artifactId>http-tasks</artifactId>
                                     <version>2.15.0</version>
                                 </dependency>
                                 <dependency>
                                     <groupId>com.walmartlabs.concord.plugins.basic</groupId>
-                                    <artifactId>ansible-tasks</artifactId>
+                                    <artifactId>http-tasks</artifactId>
                                     <version>2.16.0</version>
                                 </dependency>
                                 <dependency>
@@ -384,7 +361,7 @@
                                         <argument>save</argument>
                                         <argument>--output</argument>
                                         <argument>${project.build.directory}/workflow-image.tar</argument>
-                                        <argument>${ansible.image}</argument>
+                                        <argument>${agent.image}</argument>
                                     </arguments>
                                 </configuration>
                             </execution>
@@ -537,9 +514,6 @@
                                             <DB_URL>jdbc:postgresql://${it.db.addr}/postgres</DB_URL>
                                             <DB_USERNAME>postgres</DB_USERNAME>
                                             <LDAP_URL>ldap://${it.ldap.addr}</LDAP_URL>
-                                            <NODEROSTER_DB_PASSWORD>it</NODEROSTER_DB_PASSWORD>
-                                            <NODEROSTER_DB_URL>jdbc:postgresql://${it.db.addr}/postgres</NODEROSTER_DB_URL>
-                                            <NODEROSTER_DB_USERNAME>postgres</NODEROSTER_DB_USERNAME>
                                             <CONCORD_MAVEN_CFG>/opt/concord/conf/mvn.json</CONCORD_MAVEN_CFG>
                                         </env>
                                         <wait>

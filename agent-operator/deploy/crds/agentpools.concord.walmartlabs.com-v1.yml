@@ -570,6 +570,17 @@ spec:
                                           fieldPath:
                                             type: "string"
                                         type: "object"
+                                      fileKeyRef:
+                                        properties:
+                                          key:
+                                            type: "string"
+                                          optional:
+                                            type: "boolean"
+                                          path:
+                                            type: "string"
+                                          volumeName:
+                                            type: "string"
+                                        type: "object"
                                       resourceFieldRef:
                                         properties:
                                           containerName:
@@ -650,6 +661,8 @@ spec:
                                           - type: "integer"
                                           - type: "string"
                                           x-kubernetes-int-or-string: true
+                                        protocol:
+                                          type: "string"
                                         scheme:
                                           type: "string"
                                       type: "object"
@@ -698,6 +711,8 @@ spec:
                                           - type: "integer"
                                           - type: "string"
                                           x-kubernetes-int-or-string: true
+                                        protocol:
+                                          type: "string"
                                         scheme:
                                           type: "string"
                                       type: "object"
@@ -733,6 +748,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -758,6 +775,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -812,6 +831,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -837,6 +858,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -898,6 +921,22 @@ spec:
                               type: "object"
                             restartPolicy:
                               type: "string"
+                            restartPolicyRules:
+                              items:
+                                properties:
+                                  action:
+                                    type: "string"
+                                  exitCodes:
+                                    properties:
+                                      operator:
+                                        type: "string"
+                                      values:
+                                        items:
+                                          type: "integer"
+                                        type: "array"
+                                    type: "object"
+                                type: "object"
+                              type: "array"
                             securityContext:
                               properties:
                                 allowPrivilegeEscalation:
@@ -975,6 +1014,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -1000,6 +1041,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -1046,6 +1089,10 @@ spec:
                             volumeMounts:
                               items:
                                 properties:
+                                  bindMountOptions:
+                                    items:
+                                      type: "string"
+                                    type: "array"
                                   mountPath:
                                     type: "string"
                                   mountPropagation:
@@ -1126,6 +1173,17 @@ spec:
                                           fieldPath:
                                             type: "string"
                                         type: "object"
+                                      fileKeyRef:
+                                        properties:
+                                          key:
+                                            type: "string"
+                                          optional:
+                                            type: "boolean"
+                                          path:
+                                            type: "string"
+                                          volumeName:
+                                            type: "string"
+                                        type: "object"
                                       resourceFieldRef:
                                         properties:
                                           containerName:
@@ -1206,6 +1264,8 @@ spec:
                                           - type: "integer"
                                           - type: "string"
                                           x-kubernetes-int-or-string: true
+                                        protocol:
+                                          type: "string"
                                         scheme:
                                           type: "string"
                                       type: "object"
@@ -1254,6 +1314,8 @@ spec:
                                           - type: "integer"
                                           - type: "string"
                                           x-kubernetes-int-or-string: true
+                                        protocol:
+                                          type: "string"
                                         scheme:
                                           type: "string"
                                       type: "object"
@@ -1289,6 +1351,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -1314,6 +1378,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -1368,6 +1434,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -1393,6 +1461,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -1454,6 +1524,22 @@ spec:
                               type: "object"
                             restartPolicy:
                               type: "string"
+                            restartPolicyRules:
+                              items:
+                                properties:
+                                  action:
+                                    type: "string"
+                                  exitCodes:
+                                    properties:
+                                      operator:
+                                        type: "string"
+                                      values:
+                                        items:
+                                          type: "integer"
+                                        type: "array"
+                                    type: "object"
+                                type: "object"
+                              type: "array"
                             securityContext:
                               properties:
                                 allowPrivilegeEscalation:
@@ -1531,6 +1617,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -1556,6 +1644,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -1604,6 +1694,10 @@ spec:
                             volumeMounts:
                               items:
                                 properties:
+                                  bindMountOptions:
+                                    items:
+                                      type: "string"
+                                    type: "array"
                                   mountPath:
                                     type: "string"
                                   mountPropagation:
@@ -1622,6 +1716,15 @@ spec:
                               type: "array"
                             workingDir:
                               type: "string"
+                          type: "object"
+                        type: "array"
+                      evictionResponders:
+                        items:
+                          properties:
+                            name:
+                              type: "string"
+                            priority:
+                              type: "integer"
                           type: "object"
                         type: "array"
                       hostAliases:
@@ -1644,6 +1747,8 @@ spec:
                       hostUsers:
                         type: "boolean"
                       hostname:
+                        type: "string"
+                      hostnameOverride:
                         type: "string"
                       imagePullSecrets:
                         items:
@@ -1686,6 +1791,17 @@ spec:
                                           apiVersion:
                                             type: "string"
                                           fieldPath:
+                                            type: "string"
+                                        type: "object"
+                                      fileKeyRef:
+                                        properties:
+                                          key:
+                                            type: "string"
+                                          optional:
+                                            type: "boolean"
+                                          path:
+                                            type: "string"
+                                          volumeName:
                                             type: "string"
                                         type: "object"
                                       resourceFieldRef:
@@ -1768,6 +1884,8 @@ spec:
                                           - type: "integer"
                                           - type: "string"
                                           x-kubernetes-int-or-string: true
+                                        protocol:
+                                          type: "string"
                                         scheme:
                                           type: "string"
                                       type: "object"
@@ -1816,6 +1934,8 @@ spec:
                                           - type: "integer"
                                           - type: "string"
                                           x-kubernetes-int-or-string: true
+                                        protocol:
+                                          type: "string"
                                         scheme:
                                           type: "string"
                                       type: "object"
@@ -1851,6 +1971,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -1876,6 +1998,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -1930,6 +2054,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -1955,6 +2081,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -2016,6 +2144,22 @@ spec:
                               type: "object"
                             restartPolicy:
                               type: "string"
+                            restartPolicyRules:
+                              items:
+                                properties:
+                                  action:
+                                    type: "string"
+                                  exitCodes:
+                                    properties:
+                                      operator:
+                                        type: "string"
+                                      values:
+                                        items:
+                                          type: "integer"
+                                        type: "array"
+                                    type: "object"
+                                type: "object"
+                              type: "array"
                             securityContext:
                               properties:
                                 allowPrivilegeEscalation:
@@ -2093,6 +2237,8 @@ spec:
                                   type: "integer"
                                 grpc:
                                   properties:
+                                    mode:
+                                      type: "string"
                                     port:
                                       type: "integer"
                                     service:
@@ -2118,6 +2264,8 @@ spec:
                                       - type: "integer"
                                       - type: "string"
                                       x-kubernetes-int-or-string: true
+                                    protocol:
+                                      type: "string"
                                     scheme:
                                       type: "string"
                                   type: "object"
@@ -2164,6 +2312,10 @@ spec:
                             volumeMounts:
                               items:
                                 properties:
+                                  bindMountOptions:
+                                    items:
+                                      type: "string"
+                                    type: "array"
                                   mountPath:
                                     type: "string"
                                   mountPropagation:
@@ -2265,6 +2417,11 @@ spec:
                               type: "string"
                           type: "object"
                         type: "array"
+                      schedulingGroup:
+                        properties:
+                          podGroupName:
+                            type: "string"
+                        type: "object"
                       securityContext:
                         properties:
                           appArmorProfile:
@@ -2475,6 +2632,8 @@ spec:
                               properties:
                                 defaultMode:
                                   type: "integer"
+                                defaultUser:
+                                  type: "integer"
                                 items:
                                   items:
                                     properties:
@@ -2484,6 +2643,8 @@ spec:
                                         type: "integer"
                                       path:
                                         type: "string"
+                                      user:
+                                        type: "integer"
                                     type: "object"
                                   type: "array"
                                 name:
@@ -2513,6 +2674,8 @@ spec:
                               properties:
                                 defaultMode:
                                   type: "integer"
+                                defaultUser:
+                                  type: "integer"
                                 items:
                                   items:
                                     properties:
@@ -2539,6 +2702,8 @@ spec:
                                           resource:
                                             type: "string"
                                         type: "object"
+                                      user:
+                                        type: "integer"
                                     type: "object"
                                   type: "array"
                               type: "object"
@@ -2546,6 +2711,8 @@ spec:
                               properties:
                                 medium:
                                   type: "string"
+                                mode:
+                                  type: "integer"
                                 sizeLimit:
                                   anyOf:
                                   - type: "integer"
@@ -2854,6 +3021,8 @@ spec:
                               properties:
                                 defaultMode:
                                   type: "integer"
+                                defaultUser:
+                                  type: "integer"
                                 sources:
                                   items:
                                     properties:
@@ -2887,6 +3056,8 @@ spec:
                                             type: "string"
                                           signerName:
                                             type: "string"
+                                          user:
+                                            type: "integer"
                                         type: "object"
                                       configMap:
                                         properties:
@@ -2899,6 +3070,8 @@ spec:
                                                   type: "integer"
                                                 path:
                                                   type: "string"
+                                                user:
+                                                  type: "integer"
                                               type: "object"
                                             type: "array"
                                           name:
@@ -2934,8 +3107,31 @@ spec:
                                                     resource:
                                                       type: "string"
                                                   type: "object"
+                                                user:
+                                                  type: "integer"
                                               type: "object"
                                             type: "array"
+                                        type: "object"
+                                      podCertificate:
+                                        properties:
+                                          certificateChainPath:
+                                            type: "string"
+                                          credentialBundlePath:
+                                            type: "string"
+                                          keyPath:
+                                            type: "string"
+                                          keyType:
+                                            type: "string"
+                                          maxExpirationSeconds:
+                                            type: "integer"
+                                          signerName:
+                                            type: "string"
+                                          user:
+                                            type: "integer"
+                                          userAnnotations:
+                                            additionalProperties:
+                                              type: "string"
+                                            type: "object"
                                         type: "object"
                                       secret:
                                         properties:
@@ -2948,6 +3144,8 @@ spec:
                                                   type: "integer"
                                                 path:
                                                   type: "string"
+                                                user:
+                                                  type: "integer"
                                               type: "object"
                                             type: "array"
                                           name:
@@ -2963,6 +3161,8 @@ spec:
                                             type: "integer"
                                           path:
                                             type: "string"
+                                          user:
+                                            type: "integer"
                                         type: "object"
                                     type: "object"
                                   type: "array"
@@ -3036,6 +3236,8 @@ spec:
                               properties:
                                 defaultMode:
                                   type: "integer"
+                                defaultUser:
+                                  type: "integer"
                                 items:
                                   items:
                                     properties:
@@ -3045,6 +3247,8 @@ spec:
                                         type: "integer"
                                       path:
                                         type: "string"
+                                      user:
+                                        type: "integer"
                                     type: "object"
                                   type: "array"
                                 optional:
@@ -3084,6 +3288,13 @@ spec:
                     type: "object"
                   status:
                     properties:
+                      allocatedResources:
+                        additionalProperties:
+                          anyOf:
+                          - type: "integer"
+                          - type: "string"
+                          x-kubernetes-int-or-string: true
+                        type: "object"
                       conditions:
                         items:
                           properties:
@@ -3123,6 +3334,8 @@ spec:
                                       properties:
                                         health:
                                           type: "string"
+                                        message:
+                                          type: "string"
                                         resourceID:
                                           type: "string"
                                       type: "object"
@@ -3260,6 +3473,14 @@ spec:
                                     type: "boolean"
                                   recursiveReadOnly:
                                     type: "string"
+                                  volumeStatus:
+                                    properties:
+                                      image:
+                                        properties:
+                                          imageRef:
+                                            type: "string"
+                                        type: "object"
+                                    type: "object"
                                 type: "object"
                               type: "array"
                           type: "object"
@@ -3284,6 +3505,8 @@ spec:
                                       properties:
                                         health:
                                           type: "string"
+                                        message:
+                                          type: "string"
                                         resourceID:
                                           type: "string"
                                       type: "object"
@@ -3421,10 +3644,34 @@ spec:
                                     type: "boolean"
                                   recursiveReadOnly:
                                     type: "string"
+                                  volumeStatus:
+                                    properties:
+                                      image:
+                                        properties:
+                                          imageRef:
+                                            type: "string"
+                                        type: "object"
+                                    type: "object"
                                 type: "object"
                               type: "array"
                           type: "object"
                         type: "array"
+                      extendedResourceClaimStatus:
+                        properties:
+                          requestMappings:
+                            items:
+                              properties:
+                                containerName:
+                                  type: "string"
+                                requestName:
+                                  type: "string"
+                                resourceName:
+                                  type: "string"
+                              type: "object"
+                            type: "array"
+                          resourceClaimName:
+                            type: "string"
+                        type: "object"
                       hostIP:
                         type: "string"
                       hostIPs:
@@ -3454,6 +3701,8 @@ spec:
                                       properties:
                                         health:
                                           type: "string"
+                                        message:
+                                          type: "string"
                                         resourceID:
                                           type: "string"
                                       type: "object"
@@ -3591,12 +3840,60 @@ spec:
                                     type: "boolean"
                                   recursiveReadOnly:
                                     type: "string"
+                                  volumeStatus:
+                                    properties:
+                                      image:
+                                        properties:
+                                          imageRef:
+                                            type: "string"
+                                        type: "object"
+                                    type: "object"
                                 type: "object"
                               type: "array"
                           type: "object"
                         type: "array"
                       message:
                         type: "string"
+                      nodeAllocatableResourceClaimStatuses:
+                        items:
+                          properties:
+                            containers:
+                              items:
+                                type: "string"
+                              type: "array"
+                            mapping:
+                              items:
+                                properties:
+                                  name:
+                                    type: "string"
+                                  quantity:
+                                    anyOf:
+                                    - type: "integer"
+                                    - type: "string"
+                                    x-kubernetes-int-or-string: true
+                                type: "object"
+                              type: "array"
+                            overhead:
+                              items:
+                                properties:
+                                  name:
+                                    type: "string"
+                                  perContainer:
+                                    anyOf:
+                                    - type: "integer"
+                                    - type: "string"
+                                    x-kubernetes-int-or-string: true
+                                  perPod:
+                                    anyOf:
+                                    - type: "integer"
+                                    - type: "string"
+                                    x-kubernetes-int-or-string: true
+                                type: "object"
+                              type: "array"
+                            resourceClaimName:
+                              type: "string"
+                          type: "object"
+                        type: "array"
                       nominatedNodeName:
                         type: "string"
                       observedGeneration:
@@ -3627,8 +3924,54 @@ spec:
                               type: "string"
                           type: "object"
                         type: "array"
+                      resources:
+                        properties:
+                          claims:
+                            items:
+                              properties:
+                                name:
+                                  type: "string"
+                                request:
+                                  type: "string"
+                              type: "object"
+                            type: "array"
+                          limits:
+                            additionalProperties:
+                              anyOf:
+                              - type: "integer"
+                              - type: "string"
+                              x-kubernetes-int-or-string: true
+                            type: "object"
+                          requests:
+                            additionalProperties:
+                              anyOf:
+                              - type: "integer"
+                              - type: "string"
+                              x-kubernetes-int-or-string: true
+                            type: "object"
+                        type: "object"
                       startTime:
                         type: "string"
+                      volumeHealth:
+                        items:
+                          properties:
+                            healthConditions:
+                              items:
+                                properties:
+                                  message:
+                                    type: "string"
+                                  reason:
+                                    type: "string"
+                                  status:
+                                    type: "string"
+                                type: "object"
+                              type: "array"
+                            lastTransitionTime:
+                              type: "string"
+                            name:
+                              type: "string"
+                          type: "object"
+                        type: "array"
                     type: "object"
                 type: "object"
               queueQueryLimit:

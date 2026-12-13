@@ -24,11 +24,12 @@ import * as React from 'react';
 import { Form, FormInputProps, Input, Label } from 'semantic-ui-react';
 
 interface ExternalProps {
+    label?: React.ReactNode;
     validate?: (value: {}) => string | Promise<void> | undefined;
     'data-testid'?: string;
 }
 
-type Props = FormInputProps & ExternalProps;
+type Props = Omit<FormInputProps, 'label'> & ExternalProps;
 
 export default class extends React.Component<Props> {
     render() {

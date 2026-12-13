@@ -25,7 +25,7 @@ interface Props {
     clickAction: () => void;
 }
 
-export const RefreshButton: React.SFC<Props> = ({ loading, clickAction }) => (
+export const RefreshButton: React.FC<Props> = ({ loading, clickAction }) => (
     <Button basic={true} icon="refresh" loading={loading} onClick={clickAction} />
 );
 

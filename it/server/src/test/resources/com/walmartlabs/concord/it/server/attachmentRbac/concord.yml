@@ -1,0 +1,16 @@
+configuration:
+  runtime: "concord-v2"
+  dependencies:
+    - "mvn://org.apache.groovy:groovy-all:pom:5.0.4"
+
+flows:
+  default:
+    - script: groovy
+      body: |
+        import java.nio.file.Files
+        import java.nio.file.Paths
+
+        def dir = Paths.get(workDir).resolve('_attachments')
+        Files.createDirectories(dir)
+        Files.writeString(dir.resolve('first.txt'), 'first')
+        Files.writeString(dir.resolve('second.txt'), 'second')

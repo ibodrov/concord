@@ -23,7 +23,7 @@ import { Breadcrumb, Segment } from 'semantic-ui-react';
 
 import './styles.css';
 
-class BreadcrumbSegment extends React.PureComponent {
+class BreadcrumbSegment extends React.PureComponent<React.PropsWithChildren<{}>> {
     render() {
         return (
             <Segment basic={true} className="breadcrumbSegment">

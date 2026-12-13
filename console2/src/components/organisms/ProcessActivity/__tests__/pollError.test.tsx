@@ -49,7 +49,6 @@ vi.mock('../../index', async () => {
                 <input aria-label="Tab state" defaultValue="" />
             </div>
         ),
-        ProcessAnsibleActivity: () => null,
         ProcessAttachmentsActivity: () => null,
         ProcessChildrenActivity: () => null,
         ProcessEventsActivity,

@@ -19,11 +19,9 @@
  */
 
 import { ConcordId, fetchJson, queryParams } from '../../common';
-import { AnsibleEvent } from '../ansible';
 
 export enum ProcessEventType {
-    ELEMENT = 'ELEMENT',
-    ANSIBLE = 'ANSIBLE'
+    ELEMENT = 'ELEMENT'
 }
 
 export interface VariableMapping {
@@ -51,7 +49,7 @@ export interface ProcessElementEvent {
     error?: string;
 }
 
-export type ProcessEventData = ProcessElementEvent | AnsibleEvent | {};
+export type ProcessEventData = ProcessElementEvent | {};
 
 export interface ProcessEventFilter {
     instanceId: ConcordId;

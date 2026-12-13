@@ -47,7 +47,7 @@ public class ProcessContainerIT extends AbstractServerIT {
 
         Path concordYml = dst.resolve("concord.yml");
         String s = new String(Files.readAllBytes(concordYml));
-        s = s.replaceAll("%%image%%", ITConstants.DOCKER_ANSIBLE_IMAGE);
+        s = s.replaceAll("%%image%%", ITConstants.DOCKER_WORKFLOW_IMAGE);
         Files.write(concordYml, s.getBytes());
 
         // ---
