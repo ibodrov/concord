@@ -4,7 +4,7 @@ on:
   push:
     branches: [ 'master' ]
   pull_request:
-    branches: [ 'master' ]
+    branches: [ 'main', 'master' ]
 
 concurrency:
   group: ${{ github.ref }}-build
@@ -67,13 +67,6 @@ jobs:
         with:
           driver: docker
 
-      - name: Login to DockerHub
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
-        if: github.event.pull_request.head.repo.full_name == 'walmartlabs/concord'
-        with:
-          username: ${{ secrets.OSS_DOCKERHUB_USERNAME }}
-          password: ${{ secrets.OSS_DOCKERHUB_PASSWORD }}
-
       - name: Set up JDK
         uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
         with:
@@ -88,7 +81,7 @@ jobs:
         uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
           path: ${{ env.MAVEN_REPO_LOCAL }}
-          key: ${{ runner.os }}-maven-${{ matrix.cache_key }}-${{ hashFiles('**/pom.xml', '.github/settings.xml') }}
+          key: ${{ runner.os }}-maven-${{ matrix.cache_key }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-maven-${{ matrix.cache_key }}-
             ${{ runner.os }}-maven-
@@ -97,10 +90,10 @@ jobs:
         run: |
           mkdir -p "${WORK}" "${MAVEN_REPO_LOCAL}"
           chmod 1777 "${WORK}"
-          ./mvnw -s .github/settings.xml -B clean install \
+          ./mvnw -B clean install \
             -Dmaven.repo.local="${MAVEN_REPO_LOCAL}" \
             -Djava.io.tmpdir="${WORK}" \
-            -Pgha -Pdocker${{ matrix.extra_profiles }}
+            -Pdocker${{ matrix.extra_profiles }}
 
       - name: Export Docker images and Concord artifacts
         run: |
@@ -175,13 +168,6 @@ jobs:
       - name: Limit TCP retransmissions
         run: sudo sysctl -w net.ipv4.tcp_retries2=8
 
-      - name: Login to DockerHub
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
-        if: github.event.pull_request.head.repo.full_name == 'walmartlabs/concord'
-        with:
-          username: ${{ secrets.OSS_DOCKERHUB_USERNAME }}
-          password: ${{ secrets.OSS_DOCKERHUB_PASSWORD }}
-
       - name: Set up JDK
         uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
         with:
@@ -195,7 +181,7 @@ jobs:
         uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
           path: ${{ env.MAVEN_REPO_LOCAL }}
-          key: ${{ runner.os }}-maven-${{ matrix.cache_key }}-${{ hashFiles('**/pom.xml', '.github/settings.xml') }}
+          key: ${{ runner.os }}-maven-${{ matrix.cache_key }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-maven-${{ matrix.cache_key }}-
             ${{ runner.os }}-maven-
@@ -217,10 +203,10 @@ jobs:
 
       - name: Run integration tests with Maven
         run: |
-          ./mvnw -s .github/settings.xml -B verify \
+          ./mvnw -B verify \
             -Dmaven.repo.local="${MAVEN_REPO_LOCAL}" \
             -Djava.io.tmpdir="${WORK}" \
-            -Pgha -Pdocker -Pit${{ matrix.extra_profiles }} \
+            -Pdocker -Pit${{ matrix.extra_profiles }} \
             -pl ${{ matrix.modules }}
 
       # the test JVMs of it/server run in parallel and their output is mixed in the job's log
