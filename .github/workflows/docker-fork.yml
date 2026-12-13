@@ -28,7 +28,7 @@ jobs:
 
       - name: Package the fork and prepare image contexts
         run: |
-          ./mvnw -s .github/settings.xml -B -ntp clean package -Pgha -DskipTests -am \
+          ./mvnw -B -ntp clean package -DskipTests -am \
             -pl docker-images/base,docker-images/agent,docker-images/server,docker-images/agent-operator
 
       - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
