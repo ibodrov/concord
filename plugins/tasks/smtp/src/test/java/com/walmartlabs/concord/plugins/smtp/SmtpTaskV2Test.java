@@ -71,7 +71,7 @@ public class SmtpTaskV2Test {
 
         MimeMessage[] messages = mailServer.getReceivedMessages();
         assertEquals(1, messages.length);
-        assertEquals("Default vars from policy.\r\n", messages[0].getContent());
+        assertEquals("Default vars from policy.", messages[0].getContent());
     }
 
     @Test
@@ -96,7 +96,7 @@ public class SmtpTaskV2Test {
 
         MimeMessage[] messages = mailServer.getReceivedMessages();
         assertEquals(1, messages.length);
-        assertEquals("Default vars from process arguments.\r\n", messages[0].getContent());
+        assertEquals("Default vars from process arguments.", messages[0].getContent());
     }
 
     @Test
@@ -126,6 +126,6 @@ public class SmtpTaskV2Test {
 
         MimeMessage[] messages = mailServer.getReceivedMessages();
         assertEquals(1, messages.length);
-        assertEquals("Default vars from process arguments.\r\n", messages[0].getContent());
+        assertEquals("Default vars from process arguments.", messages[0].getContent());
     }
 }

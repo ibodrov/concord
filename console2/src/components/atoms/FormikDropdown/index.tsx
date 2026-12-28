@@ -23,7 +23,7 @@ import { FieldProps } from 'formik/dist/Field';
 import * as React from 'react';
 import { Dropdown, DropdownProps, Form, FormDropdownProps, Label } from 'semantic-ui-react';
 
-export default class extends React.PureComponent<FormDropdownProps> {
+export default class extends React.PureComponent<Omit<FormDropdownProps, 'label'> & { label?: React.ReactNode }> {
     render() {
         const { name: fieldName, label, required, ...rest } = this.props;
 

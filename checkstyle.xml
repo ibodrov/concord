@@ -15,11 +15,6 @@
                 and "java.lang.Module" from JDK9+
             -->
             <property name="illegalClasses" value="^com\.google\.inject\.\*"/>
-
-            <!--
-                Allow sun.* packages for the Kerberos support in the Ansible plugin
-            -->
-            <property name="illegalPkgs" value=""/>
         </module>
     </module>
 </module>

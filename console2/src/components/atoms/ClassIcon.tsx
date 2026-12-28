@@ -19,7 +19,7 @@
  */
 import * as React from 'react';
 
-export const ClassIcon: React.SFC<{ classes: string; style?: object }> = ({ classes, style }) => (
+export const ClassIcon: React.FC<{ classes: string; style?: object }> = ({ classes, style }) => (
     <i style={{ padding: 0, ...style }} className={classes} />
 );
 

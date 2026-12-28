@@ -50,7 +50,6 @@ import static org.fusesource.jansi.Ansi.ansi;
  * }
  * </pre>
  */
-// TODO consider implementing support for encrypted Ansible vaults
 public class VaultProvider {
 
     private final String id;

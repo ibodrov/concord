@@ -29,7 +29,7 @@ public final class ITConstants {
     public static final String DEPENDENCIES_DIR;
     public static final String GIT_SERVER_URL_PATTERN;
     public static final String SMTP_SERVER_HOST;
-    public static final String DOCKER_ANSIBLE_IMAGE;
+    public static final String DOCKER_WORKFLOW_IMAGE;
     public static final Integer GIT_WEBHOOK_MOCK_PORT;
     public static final String CUSTOM_GIT_SERVER_URL_PATTERN;
 
@@ -47,7 +47,7 @@ public final class ITConstants {
 
         SMTP_SERVER_HOST = dockerAddr;
 
-        DOCKER_ANSIBLE_IMAGE = env("IT_DOCKER_ANSIBLE_IMAGE", "walmartlabs/concord-ansible");
+        DOCKER_WORKFLOW_IMAGE = env("IT_DOCKER_WORKFLOW_IMAGE", "walmartlabs/concord-agent");
 
         GIT_WEBHOOK_MOCK_PORT = Integer.parseInt(env("IT_GIT_WEBHOOK_MOCK_PORT", "4567"));
     }

@@ -28,12 +28,10 @@ import { ConcordId } from '../../../api/common';
 import { get as apiGet, getRoot as apiGetRoot, isFinal, ProcessEntry } from '../../../api/process';
 import { NotFoundPage } from '../../pages';
 import {
-    ProcessAnsibleActivity,
     ProcessAttachmentsActivity,
     ProcessChildrenActivity,
     ProcessEventsActivity,
     ProcessHistoryActivity,
-    ProcessLogActivity,
     ProcessLogActivityV2,
     ProcessStatusActivity,
     ProcessWaitActivity,
@@ -50,13 +48,11 @@ import PollErrorBanner from './PollErrorBanner';
 
 import { useStatusFavicon } from './favicon';
 import { gitUrlParse } from '../../molecules/GitHubLink';
-import { useIdleTimer } from 'react-idle-timer';
 
 import './styles.css';
 
 export type TabLink =
     | 'status'
-    | 'ansible'
     | 'log'
     | 'events'
     | 'history'
@@ -72,7 +68,6 @@ interface ExternalProps {
 
 const TAB_LABELS: Record<NonNullable<TabLink>, string> = {
     status: 'Status',
-    ansible: 'Ansible',
     log: 'Logs',
     events: 'Events',
     history: 'History',
@@ -84,6 +79,18 @@ const TAB_LABELS: Record<NonNullable<TabLink>, string> = {
 const DATA_FETCH_INTERVAL_ACTIVE = 5_000;
 const DATA_FETCH_INTERVAL_IDLE = 60_000;
 const IDLE_TIMEOUT = 1_000 * 60 * 10;
+const ACTIVITY_EVENTS: Array<keyof WindowEventMap> = [
+    'mousemove',
+    'mousedown',
+    'keydown',
+    'wheel',
+    'touchstart',
+    'touchmove',
+    'scroll'
+];
+
+const getInitialDataFetchInterval = () =>
+    document.visibilityState === 'visible' ? DATA_FETCH_INTERVAL_ACTIVE : DATA_FETCH_INTERVAL_IDLE;
 
 const normalizePath = (p: string) => {
     let result = p;
@@ -132,11 +139,7 @@ const ProcessActivityView = (props: ExternalProps) => {
     const [loading, setLoading] = useState<boolean>(false);
     const loadingCounter = useRef<number>(0);
     const [refresh, toggleRefresh] = useState<boolean>(false);
-    const [dataFetchInterval, setDataFetchInterval] = useState(
-        document.visibilityState === 'visible'
-            ? DATA_FETCH_INTERVAL_ACTIVE
-            : DATA_FETCH_INTERVAL_IDLE
-    );
+    const [dataFetchInterval, setDataFetchInterval] = useState(getInitialDataFetchInterval);
 
     const loadingHandler = useCallback((inc: number) => {
         loadingCounter.current += inc;
@@ -144,6 +147,7 @@ const ProcessActivityView = (props: ExternalProps) => {
     }, []);
 
     const [process, setProcess] = useState<ProcessEntry>();
+    const processStatus = process?.status;
     const rootProcessRef = useRef<ProcessEntry | null>(null);
 
     const fetchData = useCallback(async () => {
@@ -171,19 +175,54 @@ const ProcessActivityView = (props: ExternalProps) => {
         toggleRefresh((prevState) => !prevState);
     }, []);
 
-    useIdleTimer({
-        timeout: IDLE_TIMEOUT,
-        immediateEvents: ['visibilitychange'],
-        onActive: (event?: Event) => {
-            // this essentially prevents a data fetch on processes we already know are "final"
-            if (process !== undefined && !isFinal(process.status)) {
+    useEffect(() => {
+        let idleTimerId: number | undefined;
+        const canPollActively = processStatus !== undefined && !isFinal(processStatus);
+
+        const resetIdleTimer = () => {
+            if (idleTimerId !== undefined) {
+                window.clearTimeout(idleTimerId);
+            }
+
+            idleTimerId = window.setTimeout(() => {
+                setDataFetchInterval(DATA_FETCH_INTERVAL_IDLE);
+            }, IDLE_TIMEOUT);
+        };
+
+        const activatePolling = () => {
+            if (document.visibilityState !== 'visible') {
+                setDataFetchInterval(DATA_FETCH_INTERVAL_IDLE);
+                return;
+            }
+
+            if (canPollActively) {
                 setDataFetchInterval(DATA_FETCH_INTERVAL_ACTIVE);
             }
-        },
-        onIdle: () => {
-            setDataFetchInterval(DATA_FETCH_INTERVAL_IDLE);
-        },
-    });
+        };
+
+        const handleActivity = () => {
+            activatePolling();
+            resetIdleTimer();
+        };
+
+        ACTIVITY_EVENTS.forEach((event) => {
+            window.addEventListener(event, handleActivity, { passive: true });
+        });
+        document.addEventListener('visibilitychange', handleActivity);
+
+        handleActivity();
+
+        return () => {
+            if (idleTimerId !== undefined) {
+                window.clearTimeout(idleTimerId);
+            }
+
+            ACTIVITY_EVENTS.forEach((event) => {
+                window.removeEventListener(event, handleActivity);
+            });
+            document.removeEventListener('visibilitychange', handleActivity);
+        };
+    }, [processStatus]);
 
     const error = usePolling(fetchData, dataFetchInterval, loadingHandler, refresh);
 
@@ -241,10 +280,6 @@ const ProcessActivityView = (props: ExternalProps) => {
                     <Icon name="content" />
                     <Link to={`${baseUrl}/events`}>Events</Link>
                 </Menu.Item>
-                <Menu.Item active={activeTab === 'ansible'}>
-                    <Icon name="chart area" />
-                    <Link to={`${baseUrl}/ansible`}>Ansible</Link>
-                </Menu.Item>
                 <Menu.Item active={activeTab === 'log'}>
                     <Icon name="book" />
                     <Link to={`${baseUrl}/log`}>Logs</Link>
@@ -296,41 +331,17 @@ const ProcessActivityView = (props: ExternalProps) => {
                         }
                     />
                     <Route
-                        path="ansible"
-                        element={
-                            <ProcessAnsibleActivity
-                                instanceId={instanceId}
-                                loadingHandler={loadingHandler}
-                                forceRefresh={refresh}
-                                dataFetchInterval={dataFetchInterval}
-                            />
-                        }
-                    />
-                    <Route
                         path="log"
                         element={
-                            <>
-                                {process && process.runtime === 'concord-v1' && (
-                                    <ProcessLogActivity
-                                        instanceId={instanceId}
-                                        processStatus={process ? process.status : undefined}
-                                        loadingHandler={loadingHandler}
-                                        forceRefresh={refresh}
-                                        dataFetchInterval={dataFetchInterval}
-                                    />
-                                )}
-                                {process &&
-                                    (process.runtime === 'concord-v2' ||
-                                        process.runtime === undefined) && (
-                                        <ProcessLogActivityV2
-                                            instanceId={instanceId}
-                                            processStatus={process ? process.status : undefined}
-                                            loadingHandler={loadingHandler}
-                                            forceRefresh={refresh}
-                                            dataFetchInterval={dataFetchInterval}
-                                        />
-                                    )}
-                            </>
+                            process && (
+                                <ProcessLogActivityV2
+                                    instanceId={instanceId}
+                                    processStatus={process ? process.status : undefined}
+                                    loadingHandler={loadingHandler}
+                                    forceRefresh={refresh}
+                                    dataFetchInterval={dataFetchInterval}
+                                />
+                            )
                         }
                     />
                     <Route

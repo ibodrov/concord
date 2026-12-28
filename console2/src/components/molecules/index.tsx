@@ -18,8 +18,6 @@
  * =====
  */
 
-export { default as AnsibleHostList } from './ansible/AnsibleHostList';
-export { default as AnsibleTaskList } from './ansible/AnsibleTaskList';
 export { default as BreadcrumbSegment } from './BreadcrumbSegment';
 export { default as BulkProcessActionDropdown } from './BulkProcessActionDropdown';
 export { default as ButtonWithConfirmation } from './ButtonWithConfirmation';

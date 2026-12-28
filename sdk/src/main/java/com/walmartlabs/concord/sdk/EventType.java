@@ -23,11 +23,6 @@ package com.walmartlabs.concord.sdk;
 
 public enum EventType {
     /**
-     * Events produced by the Ansible plugin.
-     */
-    ANSIBLE,
-
-    /**
      * Flow events: step executions, task calls, etc.
      */
     PROCESS_ELEMENT,

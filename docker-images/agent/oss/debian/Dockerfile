@@ -1,17 +1,21 @@
 ARG docker_namespace=walmartlabs
 ARG concord_version=latest
-ARG concord_ansible_image=${docker_namespace}/concord-ansible:${concord_version}
+ARG concord_base_image=${docker_namespace}/concord-base:${concord_version}
 ARG DEBIAN_FRONTEND=noninteractive
 
-FROM ${concord_ansible_image}
+FROM ${concord_base_image}
 LABEL maintainer="amith.k.b@walmartlabs.com"
 
 ENV DOCKER_HOST=tcp://dind:2375
 ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+ENV PATH=/usr/local/bin/concord_venv/bin:${PATH}
+ENV VIRTUAL_ENV=/usr/local/bin/concord_venv
 
-USER root
+RUN mkdir -p /workspace
+WORKDIR /workspace
 
-RUN DEBIAN_FRONTEND=${DEBIAN_FRONTEND} apt-get -y install \
+RUN apt-get update && \
+    DEBIAN_FRONTEND=${DEBIAN_FRONTEND} apt-get -y install \
     ca-certificates \
     gnupg \
     lsb-release
